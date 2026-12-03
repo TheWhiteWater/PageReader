@@ -5,7 +5,7 @@
 # installed earlier stays installed.
 #
 #   sh install.sh               # English (always installed)
-#   sh install.sh --lang ru     # English plus Russian (another ~1.2 GB; see "Adding a second language")
+#   sh install.sh --lang ru     # also an optional second language (see "Adding a second language")
 #   sh install.sh --no-native   # do not register the native messaging host
 #   sh install.sh --service     # also write ~/.config/systemd/user/pagereader.service (not enabled)
 #   sh install.sh --dry-run ... # print what would be installed and stop
@@ -117,4 +117,3 @@ Then in Chrome:        chrome://extensions -> Developer mode -> Load unpacked ->
 After loading it, the popup's "Start server" button can launch the server for you.
 Languages installed:   $INSTALLED
 EOF
-case " $INSTALLED " in *" ru "*) ;; *) echo "Add Russian later with: sh install.sh --lang ru" ;; esac

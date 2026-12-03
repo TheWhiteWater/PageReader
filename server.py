@@ -386,7 +386,7 @@ def load_models():
         ok, why = paths.lang_status(lang)
         if not ok:
             unavailable[lang] = why
-            log.info("%s not installed: %s", paths.LANG_NAMES[lang], why)
+            log.debug("%s not installed: %s", paths.LANG_NAMES[lang], why)  # optional: not news at every start
             continue
         try:
             LOADERS[lang]()

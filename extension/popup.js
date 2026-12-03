@@ -2,13 +2,19 @@
 const $ = (s) => document.querySelector(s);
 let tabId = null;
 
-// ---- a mock for looking at the popup outside Chrome (popup.html?demo=playing|idle|down|done) -------
-// Served over http (e.g. python3 -m http.server in extension/), the mock reads _locales/<?lang=en|ru>/messages.json;
+// ---- a mock for looking at the popup outside Chrome (popup.html?demo=playing|idle|down|starting|done) -----
+// The default states are an English-only install; ?demo=bilingual and ?demo=skipping show a second language.
+// Served over http (e.g. python3 -m http.server in extension/), the mock reads _locales/<?lang=en>/messages.json;
 // from file:// it cannot, and dynamic labels then show their message keys.
 let demoMessages = Promise.resolve({});
 if (!globalThis.chrome?.runtime?.id) {
   const q = new URLSearchParams(location.search);
   const mode = q.get('demo') || 'playing';
+  const english = {
+    serverLangs: ['en'],
+    defaultVoices: { en: 'en_0' },
+    serverVoices: { en: Array.from({ length: 118 }, (_, i) => `en_${i}`) },
+  };
   const both = {
     serverLangs: ['en', 'ru'],
     defaultVoices: { en: 'en_0', ru: 'xenia' },
@@ -18,10 +24,16 @@ if (!globalThis.chrome?.runtime?.id) {
     },
   };
   const demo = {
-    idle: { status: 'idle', server: 'ok', count: 0, index: 0, rate: 1, volume: 0.8, serverLangs: ['en'] },
+    idle: { ...english, status: 'idle', server: 'ok', count: 0, index: 0, rate: 1, volume: 0.8 },
     down: { status: 'idle', server: 'down', count: 0, index: 0, rate: 1, volume: 0.8 },
     starting: { status: 'idle', server: 'loading', starting: true, count: 0, index: 0, rate: 1, volume: 0.8 },
     playing: {
+      ...english, status: 'playing', server: 'ok', count: 48, index: 11, t: 6.2, d: 14.8, rate: 1.25, volume: 0.8,
+      tabId: 1, lang: 'auto', currentLang: 'en', rateLang: 'en', voices: { en: 'en_0' },
+      title: 'How local speech synthesis runs on a CPU faster than real time',
+      current: 'In 2015 the server synthesised 25,000 paragraphs without a single error, and nobody noticed the fan.',
+    },
+    bilingual: {
       ...both, status: 'playing', server: 'ok', count: 48, index: 11, t: 6.2, d: 14.8, rate: 1.25, volume: 0.8,
       tabId: 1, lang: 'auto', currentLang: 'en', rateLang: 'en', voices: { en: 'en_0' },
       title: 'How local speech synthesis runs on a CPU faster than real time',
@@ -34,7 +46,7 @@ if (!globalThis.chrome?.runtime?.id) {
       title: 'A page in two languages', current: 'Only the English paragraphs of this page are read.',
     },
     done: {
-      status: 'done', server: 'ok', count: 48, index: 47, rate: 1, volume: 0.8,
+      ...english, status: 'done', server: 'ok', count: 48, index: 47, rate: 1, volume: 0.8,
       title: 'How local speech synthesis works', current: '',
     },
   };
@@ -56,7 +68,7 @@ if (!globalThis.chrome?.runtime?.id) {
   };
 }
 
-// chrome.i18n: the browser's language when the extension has it (_locales/ru), else English
+// chrome.i18n: the browser's language when the extension has it (_locales/<lang>), else English
 const tr = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
 const langName = (l) => tr(`lang_${l}`);
 function localize() {

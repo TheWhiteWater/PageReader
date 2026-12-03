@@ -97,6 +97,7 @@ body[data-status="loading"] .primary { animation: pulse 1s ease-in-out infinite;
 .seg button:disabled { opacity: .45; cursor: default; }
 .vsel { grid-column: 2 / 4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .vsel.single { grid-template-columns: 1fr; }
+.vsel.single .pick span { display: none; }   /* one language: its tag says nothing */
 .pick { position: relative; display: flex; align-items: center; gap: 6px; height: 28px; padding-left: 8px;
   border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
 .pick:hover { border-color: var(--ink-2); }
