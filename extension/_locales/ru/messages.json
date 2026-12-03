@@ -1,0 +1,235 @@
+{
+  "name": {
+    "message": "PageReader"
+  },
+  "description": {
+    "message": "Читает открытую страницу вслух голосом Silero через локальный сервер на этом компьютере (127.0.0.1:3610). Без облака."
+  },
+  "actionTitle": {
+    "message": "PageReader: прочитать страницу"
+  },
+  "cmdOpen": {
+    "message": "Открыть панель PageReader"
+  },
+  "cmdToggle": {
+    "message": "Читать / пауза"
+  },
+  "cmdSelection": {
+    "message": "Озвучить выделенный текст"
+  },
+  "checkServer": {
+    "message": "Проверить сервер"
+  },
+  "serverUnknown": {
+    "message": "сервер"
+  },
+  "serverOk": {
+    "message": "сервер готов"
+  },
+  "serverLoading": {
+    "message": "грузит модели"
+  },
+  "serverDown": {
+    "message": "нет сервера"
+  },
+  "idleTitle": {
+    "message": "Прочитать эту страницу"
+  },
+  "idleSnippet": {
+    "message": "Статью найдёт Readability, читает голос Silero. Всё на этой машине, без облаков."
+  },
+  "untitled": {
+    "message": "Без названия"
+  },
+  "finished": {
+    "message": "Дочитано до конца."
+  },
+  "counter": {
+    "message": "абзац $p1$ из $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "prev": {
+    "message": "Предыдущий абзац"
+  },
+  "next": {
+    "message": "Следующий абзац"
+  },
+  "play": {
+    "message": "Читать"
+  },
+  "pause": {
+    "message": "Пауза"
+  },
+  "resume": {
+    "message": "Продолжить"
+  },
+  "speed": {
+    "message": "Скорость"
+  },
+  "speedFor": {
+    "message": "Скорость, $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "volume": {
+    "message": "Громкость"
+  },
+  "langGroup": {
+    "message": "Язык чтения"
+  },
+  "langAuto": {
+    "message": "Авто"
+  },
+  "langAutoTitle": {
+    "message": "Язык каждого абзаца определяется сам"
+  },
+  "langEnTitle": {
+    "message": "Всё читать по-английски"
+  },
+  "langRuTitle": {
+    "message": "Всё читать по-русски"
+  },
+  "voiceEn": {
+    "message": "Английский голос"
+  },
+  "voiceRu": {
+    "message": "Русский голос"
+  },
+  "lang_en": {
+    "message": "английский"
+  },
+  "lang_ru": {
+    "message": "русский"
+  },
+  "noticeDown": {
+    "message": "Сервер не отвечает"
+  },
+  "noticeStarting": {
+    "message": "Сервер запускается, грузятся модели"
+  },
+  "startServer": {
+    "message": "Запустить сервер"
+  },
+  "starting": {
+    "message": "Запускаю…"
+  },
+  "startFailed": {
+    "message": "Не запустился: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noAnswer": {
+    "message": "нет ответа"
+  },
+  "hostMissing": {
+    "message": "Кнопке нужен посредник, он ставится один раз. Выполни в терминале в папке PageReader и перезагрузи расширение:"
+  },
+  "manualStart": {
+    "message": "Вручную, в папке PageReader:"
+  },
+  "readHere": {
+    "message": "Читать эту вкладку вместо той"
+  },
+  "footerHint": {
+    "message": "Выдели текст и нажми Alt+Shift+S или «Озвучить выделенное» в меню правой кнопки. Alt+клик по абзацу читает с него, Alt+Shift+R ставит на паузу."
+  },
+  "menuSelection": {
+    "message": "Озвучить выделенное"
+  },
+  "menuPage": {
+    "message": "Читать страницу вслух"
+  },
+  "selectionTitle": {
+    "message": "Выделенный текст"
+  },
+  "errPageScript": {
+    "message": "скрипт страницы не загрузился"
+  },
+  "errCannotRead": {
+    "message": "На этой странице читать нельзя: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNoText": {
+    "message": "На странице не нашлось текста для чтения."
+  },
+  "errSelectFirst": {
+    "message": "Сначала выдели текст на странице."
+  },
+  "errHostNoReply": {
+    "message": "посредник не ответил"
+  },
+  "errServerTimeout": {
+    "message": "сервер не ответил за 90 секунд, смотри logs/server.log"
+  },
+  "errServerStatus": {
+    "message": "сервер ответил $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPrefetch": {
+    "message": "Сервер не принял текст: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errParagraphSkipped": {
+    "message": "Абзац $p1$ пропущен: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errNoAudio": {
+    "message": "Сервер не отдал звук: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteSkipped": {
+    "message": "Пропускаю абзацы на языке «$p2$» ($p1$): этот язык не установлен на сервере (см. «Adding a second language» в README).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errLangMissing": {
+    "message": "Этот текст на языке «$p1$», а он не установлен на сервере. См. «Adding a second language» в README.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  }
+}

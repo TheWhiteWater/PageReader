@@ -1,0 +1,235 @@
+{
+  "name": {
+    "message": "PageReader"
+  },
+  "description": {
+    "message": "Reads the open page aloud with Silero voices from a local server on your machine (127.0.0.1:3610). No cloud."
+  },
+  "actionTitle": {
+    "message": "PageReader: read this page aloud"
+  },
+  "cmdOpen": {
+    "message": "Open the PageReader panel"
+  },
+  "cmdToggle": {
+    "message": "Read / pause"
+  },
+  "cmdSelection": {
+    "message": "Read the selected text aloud"
+  },
+  "checkServer": {
+    "message": "Check the server"
+  },
+  "serverUnknown": {
+    "message": "server"
+  },
+  "serverOk": {
+    "message": "server ready"
+  },
+  "serverLoading": {
+    "message": "loading models"
+  },
+  "serverDown": {
+    "message": "no server"
+  },
+  "idleTitle": {
+    "message": "Read this page"
+  },
+  "idleSnippet": {
+    "message": "Readability finds the article, a Silero voice reads it. Everything runs on this machine, no cloud."
+  },
+  "untitled": {
+    "message": "Untitled"
+  },
+  "finished": {
+    "message": "Finished."
+  },
+  "counter": {
+    "message": "paragraph $p1$ of $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "prev": {
+    "message": "Previous paragraph"
+  },
+  "next": {
+    "message": "Next paragraph"
+  },
+  "play": {
+    "message": "Read"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "speed": {
+    "message": "Speed"
+  },
+  "speedFor": {
+    "message": "Speed, $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "langGroup": {
+    "message": "Reading language"
+  },
+  "langAuto": {
+    "message": "Auto"
+  },
+  "langAutoTitle": {
+    "message": "Detect the language of each paragraph"
+  },
+  "langEnTitle": {
+    "message": "Read everything in English"
+  },
+  "langRuTitle": {
+    "message": "Read everything in Russian"
+  },
+  "voiceEn": {
+    "message": "English voice"
+  },
+  "voiceRu": {
+    "message": "Russian voice"
+  },
+  "lang_en": {
+    "message": "English"
+  },
+  "lang_ru": {
+    "message": "Russian"
+  },
+  "noticeDown": {
+    "message": "The server is not responding"
+  },
+  "noticeStarting": {
+    "message": "The server is starting, loading models"
+  },
+  "startServer": {
+    "message": "Start server"
+  },
+  "starting": {
+    "message": "Starting…"
+  },
+  "startFailed": {
+    "message": "Did not start: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noAnswer": {
+    "message": "no answer"
+  },
+  "hostMissing": {
+    "message": "The button needs a small helper, installed once. Run this in the PageReader folder, then reload the extension:"
+  },
+  "manualStart": {
+    "message": "Or by hand, in the PageReader folder:"
+  },
+  "readHere": {
+    "message": "Read this tab instead"
+  },
+  "footerHint": {
+    "message": "Select text and press Alt+Shift+S, or use “Read selection aloud” in the right-click menu. Alt+click a paragraph to start there; Alt+Shift+R pauses."
+  },
+  "menuSelection": {
+    "message": "Read selection aloud"
+  },
+  "menuPage": {
+    "message": "Read this page aloud"
+  },
+  "selectionTitle": {
+    "message": "Selected text"
+  },
+  "errPageScript": {
+    "message": "the page script did not load"
+  },
+  "errCannotRead": {
+    "message": "This page cannot be read: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNoText": {
+    "message": "No text to read was found on this page."
+  },
+  "errSelectFirst": {
+    "message": "Select some text on the page first."
+  },
+  "errHostNoReply": {
+    "message": "the helper did not answer"
+  },
+  "errServerTimeout": {
+    "message": "the server did not answer within 90 seconds, see logs/server.log"
+  },
+  "errServerStatus": {
+    "message": "the server answered $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPrefetch": {
+    "message": "The server did not accept the text: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errParagraphSkipped": {
+    "message": "Paragraph $p1$ skipped: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errNoAudio": {
+    "message": "The server did not return audio: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteSkipped": {
+    "message": "Skipping $p1$ paragraph(s) in $p2$: that language is not installed on the server (see “Adding a second language” in the README).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errLangMissing": {
+    "message": "This text is in $p1$, which is not installed on the server. See “Adding a second language” in the README.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  }
+}

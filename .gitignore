@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+.venv/
+models/
+dist/
+pagereader.env
+.ruff_cache/

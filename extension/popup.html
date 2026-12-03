@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PageReader</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body data-status="idle" data-server="unknown">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.2-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6.6v10.8a.6.6 0 0 1-.93.5L9.3 12.5a.6.6 0 0 1 0-1l7.77-5.4a.6.6 0 0 1 .93.5z" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M17 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 6.6v10.8a.6.6 0 0 0 .93.5l7.77-5.4a.6.6 0 0 0 0-1L6.93 6.1a.6.6 0 0 0-.93.5z" fill="currentColor"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4.5 16a8 8 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M12 16l3.2-4.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9.5v5h3.2l4.3 3.5V6L8.2 9.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M17.8 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/><ellipse cx="12" cy="12" rx="3.6" ry="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 19.5a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M17 6.5a4 4 0 0 1 0 5M19.5 4a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.2 6.6a7 7 0 1 0 9.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><rect x="4" y="2.5" width="12.5" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M7.5 7.5h5.5M7.5 10.5h5.5M7.5 13.5h3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M15.2 14.3v4.2h2.2l2.6 2.3v-8.8l-2.6 2.3z" fill="var(--accent)"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg class="mark"><use href="#i-mark"/></svg><span>PageReader</span></div>
+  <button id="server" class="chip" type="button" title="Check the server" data-i18n-title="checkServer"><i class="dot"></i><span id="server-label">server</span></button>
+</header>
+
+<section class="now">
+  <h1 id="title">Read this page</h1>
+  <p id="snippet">Readability finds the article, a Silero voice reads it. Everything runs on this machine, no cloud.</p>
+  <div class="bar" aria-hidden="true"><div id="fill"></div></div>
+  <div class="meta"><span id="counter">—</span><span id="clock"></span></div>
+</section>
+
+<section class="transport">
+  <button id="prev" class="ghost" type="button" title="Previous paragraph" aria-label="Previous paragraph" data-i18n-title="prev" data-i18n-aria="prev"><svg><use href="#i-prev"/></svg></button>
+  <button id="play" class="primary" type="button" title="Read" aria-label="Read"><svg><use id="play-glyph" href="#i-play"/></svg></button>
+  <button id="next" class="ghost" type="button" title="Next paragraph" aria-label="Next paragraph" data-i18n-title="next" data-i18n-aria="next"><svg><use href="#i-next"/></svg></button>
+</section>
+
+<section class="sliders">
+  <label><svg><use href="#i-speed"/></svg><input id="rate" type="range" min="0.7" max="2" step="0.05" value="1" aria-label="Speed"><output id="rate-v">1.0×</output></label>
+  <label><svg><use href="#i-volume"/></svg><input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" data-i18n-aria="volume"><output id="volume-v">100%</output></label>
+  <div id="lang-row" class="row" role="radiogroup" aria-label="Reading language" data-i18n-aria="langGroup" hidden><svg><use href="#i-lang"/></svg>
+    <div class="seg"><button type="button" role="radio" data-lang="auto" title="Detect the language of each paragraph" data-i18n="langAuto" data-i18n-title="langAutoTitle">Auto</button><button type="button" role="radio" data-lang="en" title="Read everything in English" data-i18n-title="langEnTitle">EN</button><button type="button" role="radio" data-lang="ru" title="Read everything in Russian" data-i18n-title="langRuTitle">RU</button></div>
+  </div>
+  <div id="voice-row" class="row" hidden><svg><use href="#i-voice"/></svg>
+    <div class="vsel">
+      <label class="pick" data-lang="en"><span>EN</span><select id="voice-en" aria-label="English voice" data-i18n-aria="voiceEn"></select><svg class="chev"><use href="#i-chev"/></svg></label>
+      <label class="pick" data-lang="ru"><span>RU</span><select id="voice-ru" aria-label="Russian voice" data-i18n-aria="voiceRu"></select><svg class="chev"><use href="#i-chev"/></svg></label>
+    </div>
+  </div>
+</section>
+
+<section id="notice" class="notice" hidden>
+  <strong id="notice-title">The server is not responding</strong>
+  <button id="start" class="start" type="button"><svg><use href="#i-power"/></svg><span id="start-label">Start server</span></button>
+  <span id="start-status" class="status" hidden></span>
+  <span id="host-missing" class="small" hidden><span data-i18n="hostMissing">The button needs a small helper, installed once. Run this in the PageReader folder, then reload the extension:</span>
+    <code>sh native/install.sh</code></span>
+  <span class="small"><span data-i18n="manualStart">Or by hand, in the PageReader folder:</span> <code>.venv/bin/python server.py</code></span>
+</section>
+<p id="error" class="error" hidden></p>
+<button id="here" class="link" type="button" data-i18n="readHere" hidden>Read this tab instead</button>
+
+<footer class="hint" data-i18n="footerHint">Select text and press Alt+Shift+S, or use “Read selection aloud” in the right-click menu. Alt+click a paragraph to start there; Alt+Shift+R pauses.</footer>
+<script src="popup.js"></script>
+</body>
+</html>

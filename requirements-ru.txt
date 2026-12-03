@@ -1,0 +1,6 @@
+# Extra dependencies for Russian (install.sh --lang ru). Tested versions in the comments.
+scipy>=1.10           # 1.18.0; the Silero v5_ru model package imports scipy.signal (v3_en does not)
+# ru/accent.py patches RUAccent internals, so the version is pinned. It brings onnxruntime, transformers,
+# huggingface_hub, sentencepiece, razdel and python-crfsuite.
+ruaccent==1.5.8.3
+huggingface_hub>=0.23 # 1.14.0; fetch_models.py downloads RUAccent's data with snapshot_download

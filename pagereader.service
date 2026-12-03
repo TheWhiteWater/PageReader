@@ -1,0 +1,18 @@
+# systemd user unit template. `sh install.sh --service` fills @ROOT@ and @PYTHON@ and writes the result to
+# ~/.config/systemd/user/pagereader.service; it does not enable it.
+[Unit]
+Description=PageReader: local Silero TTS for the Chrome extension (127.0.0.1:3610)
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+ExecStart=@PYTHON@ @ROOT@/server.py
+EnvironmentFile=-@ROOT@/pagereader.env
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=default.target
